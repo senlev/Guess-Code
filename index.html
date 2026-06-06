@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess The Code</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Guess The Code</h1>
+
+    <div class="lock" aria-hidden="true">🔒</div>
+
+    <!-- Answer input -->
+    <form id="guess-form" class="guess-input" autocomplete="off">
+      <input class="digit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+      <input class="digit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+      <input class="digit-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+      <button type="submit" class="hidden-submit" aria-hidden="true" tabindex="-1"></button>
+    </form>
+    <p class="hint-text">Enter 3 unique digits</p>
+
+    <!-- Status / feedback line -->
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <!-- Action buttons -->
+    <div class="actions">
+      <button id="submit-btn" class="btn btn-primary">Submit</button>
+      <button id="hint-btn" class="btn">💡 Hint</button>
+      <button id="new-btn" class="btn">↻ New Game</button>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div class="stat"><span class="stat-label">Time</span><span id="timer" class="stat-value">0:00</span></div>
+      <div class="stat"><span class="stat-label">Tries</span><span id="tries" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="score" class="stat-value">1000</span></div>
+      <div class="stat"><span class="stat-label">Streak</span><span id="streak" class="stat-value">0</span></div>
+    </div>
+
+    <h2 class="clues-heading">Clues</h2>
+    <ul id="clues" class="clues" aria-label="Clues"></ul>
+  </main>
+
+  <!-- Result modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">🎉 Cracked it!</h2>
+      <p id="modal-body" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="share-btn" class="btn btn-primary">📋 Share</button>
+        <button id="modal-new-btn" class="btn">Play Again</button>
+      </div>
+      <p id="share-status" class="share-status"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
